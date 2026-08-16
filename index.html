@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlyRank ML Capstone — Search Ranking & Discoverability</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fa;
+            color: #202124;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 55px 20px;
+        }
+
+        .header-content {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #2563eb;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            font-size: 19px;
+            color: #d1d5db;
+            max-width: 800px;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #111827;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #2563eb;
+        }
+
+        .highlight {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .result-card strong {
+            display: block;
+            font-size: 27px;
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f3f4f6;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        .recommendation {
+            padding: 18px;
+            margin: 12px 0;
+            background: #f9fafb;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            margin: 25px auto;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 6px 8px 6px 0;
+            padding: 9px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .links a:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <span class="tag">FlyRank ML Internship — Capstone</span>
+
+        <h1>
+            Applied Search Intelligence:
+            Google Search Ranking & Discoverability
+        </h1>
+
+        <p class="subtitle">
+            A research-oriented machine learning workflow for ranking
+            search pages for human review using anonymized FlyRank data.
+        </p>
+    </div>
+</header>
+
+<main>
+
+    <!-- 1. QUESTION -->
+    <section>
+        <h2>1. Research Question</h2>
+
+        <p>
+            How can available search-performance signals be used to
+            prioritize pages for human review and support better
+            search-ranking decisions?
+        </p>
+
+        <div class="highlight">
+            <strong>Decision supported:</strong>
+            Create a ranked review queue so that higher-priority pages
+            can be examined first.
+        </div>
+    </section>
+
+
+    <!-- 2. ABSTRACT -->
+    <section>
+        <h2>Abstract</h2>
+
+        <p>
+            This capstone investigates how machine learning can support
+            search-ranking and discoverability analysis using an anonymized
+            slice of FlyRank search data. The workflow begins by defining
+            the research question and preparing measurable search-performance
+            features. A baseline scoring approach is established before
+            evaluating model-based ranking behaviour. The resulting analysis
+            produces a ranked recommendation queue and supporting artifacts
+            for human review. Results are presented as observed,
+            measured and decision-support evidence rather than claims about
+            Google's ranking algorithm.
+        </p>
+    </section>
+
+
+    <!-- 3. INTRODUCTION -->
+    <section>
+        <h2>3. Introduction / Problem Statement</h2>
+
+        <p>
+            Search discoverability depends on multiple observable signals.
+            A practical challenge is deciding which pages should receive
+            attention first when reviewing search performance.
+        </p>
+
+        <p>
+            This project treats the problem as a ranking and prioritization
+            task. Instead of claiming to reproduce a search engine's
+            algorithm, the workflow uses available signals to generate an
+            interpretable decision-support queue.
+        </p>
+
+        <div class="highlight">
+            <strong>Core idea:</strong>
+            Problem framing → data preparation → baseline → model →
+            evaluation → explainable recommendation.
+        </div>
+    </section>
+
+
+    <!-- 4. DATA -->
+    <section>
+        <h2>4. Data</h2>
+
+        <p>
+            The project uses the anonymized FlyRank search dataset supplied
+            for the internship workflow. The repository documentation
+            describes the bundled starter dataset as a small anonymized
+            slice of real search data.
+        </p>
+
+        <ul>
+            <li>No client names are included.</li>
+            <li>No private client queries are included.</li>
+            <li>No client URLs or domains are exposed.</li>
+            <li>The analysis is designed around public-safe data.</li>
+        </ul>
+
+        <div class="highlight">
+            The data-safety rules require results to be framed as
+            observed, measured, directional or decision-support evidence.
+        </div>
+    </section>
+
+
+    <!-- 5. METHODOLOGY -->
+    <section>
+        <h2>5. Methodology</h2>
+
+        <h3>Workflow</h3>
+
+        <ol>
+            <li>Define the research question.</li>
+            <li>Prepare the available search-performance features.</li>
+            <li>Define the ranking/action score.</li>
+            <li>Construct the baseline.</li>
+            <li>Evaluate ranking behaviour.</li>
+            <li>Generate a ranked recommendation queue.</li>
+            <li>Create charts and reproducibility artifacts.</li>
+        </ol>
+
+        <h3>Baseline</h3>
+
+        <p>
+            The baseline provides a ranked prioritization queue using
+            available search-performance signals and reason codes.
+            Higher-ranked items are treated as the first candidates
+            for human review.
+        </p>
+
+        <h3>Leakage and validation</h3>
+
+        <p>
+            The workflow emphasizes checking assumptions, feature
+            definitions, validation design and leakage before making
+            performance claims.
+        </p>
+    </section>
+
+
+    <!-- 6. RESULTS -->
+    <section>
+        <h2>6. Results vs Baseline</h2>
+
+        <p>
+            The generated baseline artifact contains:
+        </p>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <strong>18,612</strong>
+                baseline rows
+            </div>
+
+            <div class="result-card">
+                <strong>46</strong>
+                columns
+            </div>
+
+            <div class="result-card">
+                <strong>5.33</strong>
+                mean baseline score
+            </div>
+
+            <div class="result-card">
+                <strong>10</strong>
+                maximum score
+            </div>
+
+        </div>
+
+        <h3>Baseline score summary</h3>
+
+        <table>
+            <tr>
+                <th>Statistic</th>
+                <th>Value</th>
+            </tr>
+
+            <tr>
+                <td>Count</td>
+                <td>18,611</td>
+            </tr>
+
+            <tr>
+                <td>Mean</td>
+                <td>5.332115</td>
+            </tr>
+
+            <tr>
+                <td>Standard deviation</td>
+                <td>1.29891</td>
+            </tr>
+
+            <tr>
+                <td>Minimum</td>
+                <td>4</td>
+            </tr>
+
+            <tr>
+                <td>Median</td>
+                <td>6</td>
+            </tr>
+
+            <tr>
+                <td>Maximum</td>
+                <td>10</td>
+            </tr>
+        </table>
+
+        <h3>Baseline Score Distribution</h3>
+
+        <img
+            src="work/figures/baseline_score_distribution.png"
+            alt="Baseline Action Score Distribution"
+        >
+
+        <div class="highlight">
+            <strong>Interpretation:</strong>
+            The baseline creates a ranked prioritization queue based on
+            available search-performance signals and reason codes.
+            It should be interpreted as decision-support evidence rather
+            than causal evidence of ranking improvement.
+        </div>
+    </section>
+
+
+    <!-- 7. LIMITATIONS -->
+    <section>
+        <h2>7. Limitations</h2>
+
+        <ul>
+            <li>
+                The analysis does not reproduce or reveal Google's
+                proprietary ranking algorithm.
+            </li>
+
+            <li>
+                The dataset is anonymized and represents only the
+                available internship data.
+            </li>
+
+            <li>
+                Baseline results should not be interpreted as causal
+                evidence of improved search performance.
+            </li>
+
+            <li>
+                Results may depend on the available data and validation
+                design.
+            </li>
+
+            <li>
+                Recommendations are intended to support human review,
+                not replace expert judgement.
+            </li>
+        </ul>
+    </section>
+
+
+    <!-- 8. RECOMMENDATIONS -->
+    <section>
+        <h2>8. Ranked Recommendations</h2>
+
+        <p>
+            The action playbook prioritizes items according to the
+            available baseline scoring signals and reason codes.
+        </p>
+
+        <div class="recommendation">
+            <strong>1. Review the highest-ranked items first</strong>
+            <p>
+                Use the ranking queue as the first-pass review order.
+            </p>
+        </div>
+
+        <div class="recommendation">
+            <strong>2. Investigate the associated reason codes</strong>
+            <p>
+                Use the available signals to understand why an item
+                received its priority.
+            </p>
+        </div>
+
+        <div class="recommendation">
+            <strong>3. Validate before taking action</strong>
+            <p>
+                Treat rankings as decision-support signals and confirm
+                findings through human review.
+            </p>
+        </div>
+
+        <div class="recommendation">
+            <strong>4. Monitor results over time</strong>
+            <p>
+                Re-evaluate the workflow when new data or validation
+                evidence becomes available.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- 9. ARTIFACTS -->
+    <section>
+        <h2>9. Artifacts</h2>
+
+        <p>
+            The capstone generates supporting research artifacts including
+            ranked recommendation outputs and visualizations.
+        </p>
+
+        <ul>
+            <li>Baseline score distribution chart</li>
+            <li>Ranked recommendation queue</li>
+            <li>Capstone notebook</li>
+            <li>Supporting analysis notebooks</li>
+        </ul>
+
+        <div class="links">
+
+            <a href="work/notebooks/capstone.ipynb">
+                Capstone Notebook
+            </a>
+
+            <a href="work/figures/baseline_score_distribution.png">
+                View Chart
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- 10. REPRODUCIBILITY -->
+    <section>
+        <h2>10. Reproducibility</h2>
+
+        <p>
+            The work is maintained in a public GitHub repository and
+            developed using Google Colab notebooks.
+        </p>
+
+        <div class="links">
+
+            <a href="https://github.com/kajal7011/flyrank-ml-internship">
+                GitHub Repository
+            </a>
+
+        </div>
+
+        <p>
+            The repository contains the notebooks, workflow files,
+            documentation and generated work artifacts used during
+            the internship.
+        </p>
+    </section>
+
+
+    <!-- 11. ACKNOWLEDGEMENTS -->
+    <section>
+        <h2>11. Acknowledgments & Data Credit</h2>
+
+        <p>
+            This project was completed as part of the FlyRank ML Internship.
+            The analysis uses the anonymized internship dataset provided
+            through the FlyRank internship environment.
+        </p>
+
+        <p>
+            Data source:
+            <strong>FlyRank ML Internship Dataset</strong>
+        </p>
+
+        <p>
+            The results are presented for educational and research
+            decision-support purposes.
+        </p>
+    </section>
+
+
+    <!-- FINAL -->
+    <section>
+        <h2>Conclusion</h2>
+
+        <p>
+            This capstone demonstrates an end-to-end machine learning
+            workflow for search-ranking decision support. The project
+            combines problem framing, data preparation, baseline analysis,
+            evaluation, ranking and explainable recommendations into a
+            reproducible research artifact.
+        </p>
+
+        <div class="highlight">
+            <strong>Key takeaway:</strong>
+            The workflow is the primary lesson — from problem framing
+            through data, baseline, evaluation and explainable
+            recommendation.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    FlyRank ML Internship — Capstone Research Artifact
+</footer>
+
+</body>
+</html>
